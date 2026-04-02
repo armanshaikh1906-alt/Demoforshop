@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engagement of Falak & Tanvir</title>
+    
+    <!-- Google Fonts for Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Fonts */
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* 3D Core Engine CSS */
+        .perspective-container {
+            perspective: 3000px;
+        }
+
+        .book-wrapper {
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .book-sheet {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            transform-origin: left center;
+            transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+        }
+
+        .book-sheet.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        .book-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background: #1a1a1a;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+            overflow: hidden;
+        }
+
+        .book-front {
+            transform: rotateY(0deg);
+        }
+
+        .book-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Spine Shadows to make it realistic */
+        .book-front::after {
+            content: '';
+            position: absolute; top: 0; left: 0; bottom: 0; width: 6%;
+            background: linear-gradient(to right, rgba(0,0,0,0.5), transparent);
+            pointer-events: none;
+        }
+        
+        .book-back::after {
+            content: '';
+            position: absolute; top: 0; right: 0; bottom: 0; width: 6%;
+            background: linear-gradient(to left, rgba(0,0,0,0.5), transparent);
+            pointer-events: none;
+        }
+
+        .page-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#3a1c24] via-[#0a0a0c] to-black min-h-screen m-0 flex flex-col items-center justify-center font-sans overflow-hidden select-none relative text-white">
+
+    <!-- Beautiful Title Header -->
+    <div class="absolute top-6 md:top-10 w-full text-center z-20 pointer-events-none drop-shadow-2xl">
+        <h1 class="text-5xl md:text-6xl lg:text-7xl text-[#e6c1c5] font-cursive tracking-wider" style="text-shadow: 2px 4px 12px rgba(0,0,0,0.8);">
+            Digital Album of Engagement/ wedding 
+        </h1>
+        <div class="w-64 md:w-96 h-[1px] bg-gradient-to-r from-transparent via-[#d9aeb1] to-transparent mx-auto mt-4 md:mt-6 opacity-60"></div>
+    </div>
+
+    <!-- Main Interactive Book Area -->
+    <div class="flex-1 w-full flex flex-col items-center justify-center p-4 md:p-8 relative mt-16 md:mt-24">
+        
+        <!-- Aspect Ratio Container: WIDER cinematic spread -->
+        <div class="perspective-container relative w-[95vw] max-w-[1600px]" style="aspect-ratio: 2.5 / 1; max-height: 85vh;">
+            
+            <div id="book-wrapper" class="book-wrapper w-full h-full relative" style="transform: translateX(0);">
+                <!-- Pages will be generated here by JavaScript -->
+            </div>
+            
+            <!-- Invisible overlays for left/right click navigation -->
+            <div id="click-left" class="absolute inset-y-0 left-0 w-1/2 cursor-default" style="z-index: 100;"></div>
+            <div id="click-right" class="absolute inset-y-0 right-0 w-1/2 cursor-default" style="z-index: 100;"></div>
+        </div>
+
+        <!-- Subtle, minimalist page indicator -->
+        <div id="page-indicator" class="absolute bottom-6 text-white/30 text-xs tracking-[0.3em] uppercase font-light">
+            Cover
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // ==============================================================================
+        // ðŸ“¸ PASTE YOUR 26 IMAGE URLS HERE
+        // Replace the empty quotes "" with your own image links.
+        // For best results, use portrait/landscape images as they will fill the wide pages.
+        // ==============================================================================
+
+        const PAGE_01_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_02_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_03_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_04_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_05_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_06_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_07_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_08_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_09_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_10_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_11_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_12_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_13_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_14_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_15_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_16_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_17_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_18_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_19_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_20_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_21_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_22_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_23_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_24_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_25_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        const PAGE_26_URL = "https://i.postimg.cc/gkTxTK3R/1756815255943.png";
+        
+        
+        
+
+        // ==============================================================================
+
+        const ALL_PAGES = [
+            PAGE_01_URL, PAGE_02_URL, PAGE_03_URL, PAGE_04_URL, PAGE_05_URL, PAGE_06_URL,
+            PAGE_07_URL, PAGE_08_URL, PAGE_09_URL, PAGE_10_URL, PAGE_11_URL, PAGE_12_URL,
+            PAGE_13_URL, PAGE_14_URL, PAGE_15_URL, PAGE_16_URL, PAGE_17_URL, PAGE_18_URL,
+            PAGE_19_URL, PAGE_20_URL, PAGE_21_URL, PAGE_22_URL, PAGE_23_URL, PAGE_24_URL,
+            PAGE_25_URL, PAGE_26_URL
+        ];
+
+        const sheets = [];
+        for (let i = 0; i < ALL_PAGES.length; i += 2) {
+            sheets.push({
+                front: ALL_PAGES[i],
+                back: ALL_PAGES[i + 1] || null
+            });
+        }
+
+        let currentSheet = 0;
+        const totalSheets = sheets.length; // 13 sheets
+
+        function initBook() {
+            const wrapper = document.getElementById('book-wrapper');
+            
+            // Build the HTML for all 13 double-sided sheets
+            sheets.forEach((sheet, index) => {
+                const sheetDiv = document.createElement('div');
+                sheetDiv.id = `sheet-${index}`;
+                sheetDiv.className = 'book-sheet';
+
+                // --- FRONT FACE (Right Page) ---
+                const frontFace = document.createElement('div');
+                frontFace.className = 'book-face book-front rounded-r-md border border-white/5';
+                if (sheet.front) {
+                    frontFace.innerHTML = `<img src="${sheet.front}" alt="Page ${index * 2 + 1}" class="page-image" />`;
+                } else {
+                    frontFace.innerHTML = `
+                        <div class="w-full h-full bg-[#111] flex flex-col items-center justify-center text-white/30 text-sm">
+                            <span class="border border-dashed border-white/20 px-4 py-2 rounded text-center">PASTE IMAGE ${index * 2 + 1} URL HERE</span>
+                        </div>`;
+                }
+
+                // --- BACK FACE (Left Page) ---
+                const backFace = document.createElement('div');
+                backFace.className = 'book-face book-back rounded-l-md border border-white/5';
+                if (sheet.back) {
+                    backFace.innerHTML = `<img src="${sheet.back}" alt="Page ${index * 2 + 2}" class="page-image" />`;
+                } else {
+                    backFace.innerHTML = `
+                        <div class="w-full h-full bg-[#111] flex flex-col items-center justify-center text-white/30 text-sm">
+                            <span class="border border-dashed border-white/20 px-4 py-2 rounded text-center">PASTE IMAGE ${index * 2 + 2} URL HERE</span>
+                        </div>`;
+                }
+
+                sheetDiv.appendChild(frontFace);
+                sheetDiv.appendChild(backFace);
+                wrapper.appendChild(sheetDiv);
+            });
+
+            // Set up click listeners
+            document.getElementById('click-left').addEventListener('click', turnPrev);
+            document.getElementById('click-right').addEventListener('click', turnNext);
+
+            updateBookState();
+        }
+
+        function turnNext() {
+            if (currentSheet < totalSheets) {
+                currentSheet++;
+                updateBookState();
+            }
+        }
+
+        function turnPrev() {
+            if (currentSheet > 0) {
+                currentSheet--;
+                updateBookState();
+            }
+        }
+
+        function updateBookState() {
+            const wrapper = document.getElementById('book-wrapper');
+            const indicator = document.getElementById('page-indicator');
+            const clickLeft = document.getElementById('click-left');
+            const clickRight = document.getElementById('click-right');
+
+            // 1. Update Sheets Z-index and Flip class
+            sheets.forEach((sheet, index) => {
+                const sheetDiv = document.getElementById(`sheet-${index}`);
+                const isFlipped = index < currentSheet;
+                
+                // Advanced Z-index logic
+                let zIndex = 0;
+                if (index === currentSheet) zIndex = 50; 
+                else if (index === currentSheet - 1) zIndex = 50;
+                else if (index < currentSheet) zIndex = index;
+                else zIndex = 40 - index; 
+
+                sheetDiv.style.zIndex = zIndex;
+
+                if (isFlipped) {
+                    sheetDiv.classList.add('flipped');
+                } else {
+                    sheetDiv.classList.remove('flipped');
+                }
+            });
+
+            // 2. Centering Logic (Translate Book Wrapper)
+            if (currentSheet === 0) {
+                wrapper.style.transform = 'translateX(-25%)';
+            } else if (currentSheet === totalSheets) {
+                wrapper.style.transform = 'translateX(25%)';
+            } else {
+                wrapper.style.transform = 'translateX(0)';
+            }
+
+            // 3. Update Indicator Text
+            if (currentSheet === 0) {
+                indicator.innerText = "Cover";
+            } else if (currentSheet === totalSheets) {
+                indicator.innerText = "Back Cover";
+            } else {
+                indicator.innerText = `Pages ${currentSheet * 2} - ${currentSheet * 2 + 1}`;
+            }
+
+            // 4. Update Cursors on Invisible Click Layers
+            clickLeft.style.cursor = currentSheet > 0 ? 'w-resize' : 'default';
+            clickRight.style.cursor = currentSheet < totalSheets ? 'e-resize' : 'default';
+        }
+
+        // Initialize when the DOM is loaded
+        window.addEventListener('DOMContentLoaded', initBook);
+    </script>
+</body>
+</html>
+
